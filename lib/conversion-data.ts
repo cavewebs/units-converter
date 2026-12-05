@@ -333,7 +333,7 @@ const categories: Category[] = [
         id: "fluid-ounce",
         name: "US Fluid Ounce",
         symbol: "fl oz",
-        ratio: 0.0295735296,
+        ratio: 3.785411784 / 128,
         about:
           "The US fluid ounce is a unit of volume equal to 1/128 of a US gallon, 1/16 of a US pint, or approximately 29.57 milliliters.",
       },
@@ -341,7 +341,7 @@ const categories: Category[] = [
         id: "tablespoon",
         name: "Tablespoon",
         symbol: "tbsp",
-        ratio: 0.0147867648,
+        ratio: 3.785411784 / 256,
         about:
           "A tablespoon is a unit of volume equal to 3 teaspoons, 1/2 US fluid ounce, or approximately 14.79 milliliters.",
       },
@@ -349,7 +349,7 @@ const categories: Category[] = [
         id: "teaspoon",
         name: "Teaspoon",
         symbol: "tsp",
-        ratio: 0.0049289216,
+        ratio: 3.785411784 / 768,
         about:
           "A teaspoon is a unit of volume equal to 1/3 tablespoon, 1/6 US fluid ounce, or approximately 4.93 milliliters.",
       },
@@ -415,7 +415,7 @@ const categories: Category[] = [
         id: "square-mile",
         name: "Square Mile",
         symbol: "mi²",
-        ratio: 2589988.11,
+        ratio: 1609.344 * 1609.344,
         about:
           "A square mile is a unit of area equal to the area of a square with sides one mile in length. It is equal to 640 acres or approximately 2.59 square kilometers.",
       },
@@ -490,7 +490,7 @@ const categories: Category[] = [
         id: "kilometer-per-hour",
         name: "Kilometer per Hour",
         symbol: "km/h",
-        ratio: 0.277777778,
+        ratio: 1000 / 3600,
         about:
           "A kilometer per hour is a unit of speed equal to one kilometer traveled in one hour. It is commonly used for measuring vehicle speeds in most countries.",
       },
@@ -514,7 +514,7 @@ const categories: Category[] = [
         id: "knot",
         name: "Knot",
         symbol: "kn",
-        ratio: 0.514444444,
+        ratio: 1852 / 3600,
         about:
           "A knot is a unit of speed equal to one nautical mile per hour. It is commonly used in maritime navigation and aviation.",
       },
@@ -595,7 +595,7 @@ const categories: Category[] = [
         id: "month",
         name: "Month",
         symbol: "mo",
-        ratio: 2628002.88,
+        ratio: 31536000 / 12,
         about: "A month is a unit of time used with calendars, approximating the time it takes for the Moon to go through a complete cycle of phases. In the Gregorian calendar, a month has 28 to 31 days."
       },
       {
@@ -783,21 +783,21 @@ const categories: Category[] = [
         id: "psi",
         name: "Pound per Square Inch",
         symbol: "psi",
-        ratio: 6894.757293,
+        ratio: 4.4482216152605 / (0.0254 * 0.0254),
         about: "Pound per square inch is a unit of pressure equal to the pressure resulting from a force of one pound-force applied to an area of one square inch. It equals approximately 6,895 pascals."
       },
       {
         id: "torr",
         name: "Torr",
         symbol: "Torr",
-        ratio: 133.3223684,
+        ratio: 101325 / 760,
         about: "A torr is a unit of pressure equal to 1/760 of an atmosphere or approximately 133.3 pascals. It is named after Evangelista Torricelli, an Italian physicist."
       },
       {
         id: "mmhg",
         name: "Millimeter of Mercury",
         symbol: "mmHg",
-        ratio: 133.3223684,
+        ratio: 101325 / 760,
         about: "A millimeter of mercury is a unit of pressure equal to the pressure exerted by a column of mercury 1 millimeter high. It equals approximately 133.3 pascals and is nearly identical to 1 torr."
       },
     ],
@@ -967,7 +967,7 @@ const categories: Category[] = [
         id: "radian",
         name: "Radian",
         symbol: "rad",
-        ratio: 57.2957795,
+        ratio: 180 / Math.PI,
         about: "A radian is the SI unit of angle, defined as the angle subtended at the center of a circle by an arc equal in length to the radius. A full circle is 2π radians."
       },
       {
@@ -981,14 +981,14 @@ const categories: Category[] = [
         id: "arcminute",
         name: "Arcminute",
         symbol: "′",
-        ratio: 0.0166667,
+        ratio: 1 / 60,
         about: "An arcminute is a unit of angle equal to 1/60 of a degree. It is commonly used in astronomy, navigation, and angular measurement."
       },
       {
         id: "arcsecond",
         name: "Arcsecond",
         symbol: "″",
-        ratio: 0.000277778,
+        ratio: 1 / 3600,
         about: "An arcsecond is a unit of angle equal to 1/60 of an arcminute or 1/3600 of a degree. It is commonly used in astronomy, navigation, and angular measurement."
       },
       {
@@ -1054,7 +1054,7 @@ const categories: Category[] = [
         id: "rpm",
         name: "Revolutions per Minute",
         symbol: "rpm",
-        ratio: 0.0166667,
+        ratio: 1 / 60,
         about: "Revolutions per minute is a unit of rotational frequency equal to the number of full rotations completed in one minute. It is commonly used to express the rotational speed of motors, engines, and other rotating machinery."
       },
       {
@@ -1086,7 +1086,7 @@ const categories: Category[] = [
         id: "miles-per-gallon",
         name: "Miles per Gallon",
         symbol: "mpg",
-        ratio: 0.425144,
+        ratio: 1609.344 / 3.785411784,
         about: "Miles per gallon is a unit of fuel economy that expresses the distance traveled in miles per one US gallon of fuel consumed. It is commonly used in the United States and the United Kingdom."
       },
       {
@@ -1108,14 +1108,14 @@ const categories: Category[] = [
         id: "miles-per-liter",
         name: "Miles per Liter",
         symbol: "mi/L",
-        ratio: 1.60934,
+        ratio: 1.609344,
         about: "Miles per liter is a unit of fuel economy that expresses the distance traveled in miles per one liter of fuel consumed. It is sometimes used for comparing fuel economy between US and metric systems."
       },
       {
         id: "gallons-per-100miles",
         name: "Gallons per 100 Miles",
         symbol: "gal/100mi",
-        ratio: 42.5144,
+        ratio: 100 * (1609.344 / 3.785411784),
         isInverse: true,
         about: "Gallons per 100 miles is a unit of fuel consumption that expresses the amount of fuel in US gallons required to travel 100 miles. It is the inverse of miles per gallon and is sometimes used for comparing vehicles with very different fuel economies."
       },
@@ -1205,7 +1205,7 @@ const categories: Category[] = [
         id: "pound-force",
         name: "Pound-force",
         symbol: "lbf",
-        ratio: 4.448222,
+        ratio: 4.4482216152605,
         about: "Pound-force is a unit of force in some systems of measurement including English Engineering units and the foot-pound-second system. It is the gravitational force exerted on a mass of one avoirdupois pound on the surface of Earth."
       },
       {
@@ -1280,7 +1280,7 @@ const categories: Category[] = [
         id: "foot-candle",
         name: "Foot-candle",
         symbol: "fc",
-        ratio: 10.7639,
+        ratio: 1 / 0.09290304,
         about: "The foot-candle is a non-SI unit of illuminance. One foot-candle is defined as the amount of illumination the inside surface of a one-foot-radius sphere would be receiving if there were a uniform point source of one candela at the center."
       },
     ]
@@ -1308,7 +1308,7 @@ const categories: Category[] = [
         id: "point",
         name: "Point",
         symbol: "pt",
-        ratio: 1.333333,
+        ratio: 96 / 72,
         about: "A point is a unit of length used in typography. In modern desktop publishing, one point is equal to 1/72 of an inch (approx 1.33 pixels)."
       },
       {
@@ -1336,7 +1336,7 @@ const categories: Category[] = [
         id: "millimeter",
         name: "Millimeter",
         symbol: "mm",
-        ratio: 3.7795276,
+        ratio: 96 / 25.4,
         about: "A millimeter in digital typography is derived from the inch. 1 inch = 25.4 mm."
       },
     ]
@@ -1496,21 +1496,21 @@ const categories: Category[] = [
         id: "liter-per-minute",
         name: "Liter per Minute",
         symbol: "L/min",
-        ratio: 0.0000166667,
+        ratio: 0.001 / 60,
         about: "A liter per minute is a metric unit of flow rate equal to 1/60 of a liter per second."
       },
       {
         id: "gallon-per-minute",
         name: "Gallon per Minute (US)",
         symbol: "GPM",
-        ratio: 0.0000630902,
+        ratio: 3.785411784 / 1000 / 60,
         about: "The US gallon per minute is a unit of flow rate commonly used in the United States."
       },
       {
         id: "cubic-foot-per-minute",
         name: "Cubic Foot per Minute",
         symbol: "CFM",
-        ratio: 0.000471947,
+        ratio: 0.028316846592 / 60,
         about: "The cubic foot per minute is a unit of flow rate commonly used in the United States, especially for airflow."
       },
     ]
@@ -1530,9 +1530,126 @@ export function getUnit(category: Category, unitId: string) {
   return category.units.find((unit) => unit.id === unitId)
 }
 
+export type ConversionInfo = {
+  formula: string
+  explanation: string
+  example: string
+}
+
+export function getAllConversionPairs() {
+  const pairs: { category: Category; from: Unit; to: Unit }[] = []
+  for (const category of categories) {
+    for (const from of category.units) {
+      for (const to of category.units) {
+        if (from.id !== to.id) {
+          pairs.push({ category, from, to })
+        }
+      }
+    }
+  }
+  return pairs
+}
+
+function formatFactor(value: number): string {
+  if (!Number.isFinite(value)) return String(value)
+  if (Number.isInteger(value)) return value.toLocaleString("en-US")
+  const asFixed = value.toPrecision(10)
+  const trimmed = String(Number(asFixed))
+  return trimmed
+}
+
+function isSimpleFactor(value: number): boolean {
+  if (!Number.isFinite(value) || value <= 0) return false
+  if (Number.isInteger(value)) return true
+  const scaled = value * 1e6
+  return Math.abs(scaled - Math.round(scaled)) < 1e-6
+}
+
+function exampleInputFor(fromUnit: Unit): number {
+  if (fromUnit.id === "celsius" || fromUnit.id === "fahrenheit" || fromUnit.id === "kelvin") return 20
+  if (fromUnit.isInverse) return 8
+  return 10
+}
+
+export function buildGeneratedConversionInfo(fromUnit: Unit, toUnit: Unit): ConversionInfo {
+  const fromSym = fromUnit.symbol || fromUnit.name
+  const toSym = toUnit.symbol || toUnit.name
+  const sample = exampleInputFor(fromUnit)
+  const sampleOut = convert(sample, fromUnit, toUnit)
+  const sampleOutText = formatFactor(sampleOut)
+
+  if (fromUnit.isInverse || toUnit.isInverse) {
+    if (fromUnit.isInverse && !toUnit.isInverse) {
+      const constant = fromUnit.ratio / toUnit.ratio
+      return {
+        formula: `${formatFactor(constant)} ÷ ${fromSym} = ${toSym}`,
+        explanation: `${fromUnit.name} is a consumption figure (amount of fuel per distance), so the conversion is inverse: divide ${formatFactor(constant)} by the ${fromUnit.name.toLowerCase()} value.`,
+        example: `${formatFactor(constant)} ÷ ${sample}${fromSym} = ${sampleOutText}${toSym}`,
+      }
+    }
+    if (!fromUnit.isInverse && toUnit.isInverse) {
+      const constant = toUnit.ratio / fromUnit.ratio
+      return {
+        formula: `${formatFactor(constant)} ÷ ${fromSym} = ${toSym}`,
+        explanation: `${toUnit.name} is a consumption figure (amount of fuel per distance), so divide ${formatFactor(constant)} by the ${fromUnit.name.toLowerCase()} value.`,
+        example: `${formatFactor(constant)} ÷ ${sample}${fromSym} = ${sampleOutText}${toSym}`,
+      }
+    }
+    const factor = toUnit.ratio / fromUnit.ratio
+    return {
+      formula: `${fromSym} × ${formatFactor(factor)} = ${toSym}`,
+      explanation: `To convert ${fromUnit.name.toLowerCase()} to ${toUnit.name.toLowerCase()}, multiply by ${formatFactor(factor)}.`,
+      example: `${sample}${fromSym} × ${formatFactor(factor)} = ${sampleOutText}${toSym}`,
+    }
+  }
+
+  const factor = fromUnit.ratio / toUnit.ratio
+  const inverse = toUnit.ratio / fromUnit.ratio
+  const preferDivide = inverse >= 1 && (isSimpleFactor(inverse) || inverse < 1 / factor || inverse <= 1000)
+
+  if (Math.abs(factor - 1) < 1e-12) {
+    return {
+      formula: `${fromSym} = ${toSym}`,
+      explanation: `${fromUnit.name} and ${toUnit.name} use the same magnitude for this conversion.`,
+      example: `${sample}${fromSym} = ${sampleOutText}${toSym}`,
+    }
+  }
+
+  if (preferDivide && Math.abs(inverse - 2.54) < 1e-10) {
+    return {
+      formula: `${fromSym} ÷ 2.54 = ${toSym}`,
+      explanation:
+        "One inch is defined as exactly 2.54 centimeters (International Yard and Pound Agreement, 1959). Divide centimeters by 2.54 to get inches.",
+      example: `${sample}${fromSym} ÷ 2.54 = ${sampleOutText}${toSym}`,
+    }
+  }
+
+  if (Math.abs(factor - 2.54) < 1e-10) {
+    return {
+      formula: `${fromSym} × 2.54 = ${toSym}`,
+      explanation: "One inch is defined as exactly 2.54 centimeters. Multiply inches by 2.54 to get centimeters.",
+      example: `${sample}${fromSym} × 2.54 = ${sampleOutText}${toSym}`,
+    }
+  }
+
+  if (preferDivide && inverse >= 1) {
+    return {
+      formula: `${fromSym} ÷ ${formatFactor(inverse)} = ${toSym}`,
+      explanation: `To convert ${fromUnit.name.toLowerCase()} to ${toUnit.name.toLowerCase()}, divide by ${formatFactor(inverse)}.`,
+      example: `${sample}${fromSym} ÷ ${formatFactor(inverse)} = ${sampleOutText}${toSym}`,
+    }
+  }
+
+  return {
+    formula: `${fromSym} × ${formatFactor(factor)} = ${toSym}`,
+    explanation: `To convert ${fromUnit.name.toLowerCase()} to ${toUnit.name.toLowerCase()}, multiply by ${formatFactor(factor)}.`,
+    example: `${sample}${fromSym} × ${formatFactor(factor)} = ${sampleOutText}${toSym}`,
+  }
+}
+
 // ... existing code ...
 
-export function getConversionInfo(fromUnit: any, toUnit: any) {
+export function getConversionInfo(fromUnit: Unit, toUnit: Unit): ConversionInfo | null {
   if (!fromUnit || !toUnit) return null
 
   // Temperature conversions (already implemented)
@@ -1598,9 +1715,22 @@ export function getConversionInfo(fromUnit: any, toUnit: any) {
     }
   } else if (fromUnit.id === "mile" && toUnit.id === "kilometer") {
     return {
-      formula: "mi × 1.60934 = km",
-      explanation: "To convert from miles to kilometers, multiply the distance by 1.60934.",
-      example: "10mi × 1.60934 = 16.0934km",
+      formula: "mi × 1.609344 = km",
+      explanation: "To convert from miles to kilometers, multiply the distance by 1.609344. One international mile is exactly 1,609.344 meters.",
+      example: "10mi × 1.609344 = 16.09344km",
+    }
+  } else if (fromUnit.id === "centimeter" && toUnit.id === "inch") {
+    return {
+      formula: "cm ÷ 2.54 = in",
+      explanation:
+        "One inch is defined as exactly 2.54 centimeters. Divide the length in centimeters by 2.54 to get inches.",
+      example: "10cm ÷ 2.54 = 3.937007874 in",
+    }
+  } else if (fromUnit.id === "inch" && toUnit.id === "centimeter") {
+    return {
+      formula: "in × 2.54 = cm",
+      explanation: "One inch is defined as exactly 2.54 centimeters. Multiply inches by 2.54 to get centimeters.",
+      example: "10in × 2.54 = 25.4cm",
     }
   }
 
@@ -2026,6 +2156,8 @@ export function getConversionInfo(fromUnit: any, toUnit: any) {
       example: "1B/s × 8 = 8bps",
     }
   }
+
+  return buildGeneratedConversionInfo(fromUnit, toUnit)
 }
 
 // Main conversion function

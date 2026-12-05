@@ -30,10 +30,15 @@ export default function CategoryList() {
     angle: "📐",
     frequency: "🔊",
     fuel: "⛽",
-    currency: "💰",
-    data: "📊",
-    scientific: "🔬",
-    math: "🧮",
+    "data-transfer": "📡",
+    force: "🧲",
+    torque: "🔧",
+    illuminance: "💡",
+    typography: "🔤",
+    "electric-current": "🔌",
+    voltage: "⚡",
+    resistance: "🌀",
+    "flow-rate": "🚰",
   }
 
   return (
@@ -65,7 +70,7 @@ export default function CategoryList() {
 
       {filteredCategories.length === 0 && (
         <div className="text-center py-8">
-          <p className="text-muted-foreground">No categories found matching "{searchTerm}"</p>
+          <p className="text-muted-foreground">No categories found matching {searchTerm}.</p>
         </div>
       )}
     </div>

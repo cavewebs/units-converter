@@ -4,35 +4,50 @@ import type { Metadata } from "next"
 import { ChevronRight } from "lucide-react"
 import ConversionForm from "@/components/conversion-form"
 import AdBanner from "@/components/ad-banner"
+import JsonLd from "@/components/json-ld"
+import SiteFooter from "@/components/site-footer"
 import { getCategory, getAllCategories } from "@/lib/conversion-data"
+import { getCategoryPairLinks } from "@/lib/related-conversions"
+import { absoluteUrl, SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { breadcrumbJsonLd, websiteJsonLd } from "@/lib/structured-data"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { category: string }
-}): Promise<Metadata> {
+type PageParams = Promise<{ category: string }>
+
+export const dynamicParams = false
+
+export async function generateMetadata({ params }: { params: PageParams }): Promise<Metadata> {
   const resolvedParams = await params
   const category = getCategory(resolvedParams.category)
 
   if (!category) {
-    return {
-      title: "Category Not Found",
-      description: "The requested conversion category could not be found.",
-    }
+    notFound()
   }
 
+  const unitPreview = category.units
+    .slice(0, 4)
+    .map((u) => u.name.toLowerCase())
+    .join(", ")
+  const title = `${category.name} Converter`
+  const description = `Convert ${category.name.toLowerCase()} units: ${unitPreview}, and more. Pick a pair for the formula, example, and conversion table.`
+  const url = absoluteUrl(`/convert/${category.slug}`)
+
   return {
-    title: `${category.name} Converter | Units Converter`,
-    description: `Convert between different ${category.name.toLowerCase()} units including ${category.units
-      .slice(0, 3)
-      .map((u) => u.name)
-      .join(", ")} and more.`,
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${category.name} Converter | Units Converter`,
-      description: `Convert between different ${category.name.toLowerCase()} units including ${category.units
-        .slice(0, 3)
-        .map((u) => u.name)
-        .join(", ")} and more.`,
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      url,
+      type: "website",
+      siteName: SITE_NAME,
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [SHARE_IMAGE.url],
     },
   }
 }
@@ -44,11 +59,7 @@ export async function generateStaticParams() {
   }))
 }
 
-export default async function CategoryPage({
-  params,
-}: {
-  params: Promise<{ category: string }>
-}) {
+export default async function CategoryPage({ params }: { params: PageParams }) {
   const resolvedParams = await params
   const category = getCategory(resolvedParams.category)
 
@@ -56,8 +67,30 @@ export default async function CategoryPage({
     notFound()
   }
 
+  const pairLinks = getCategoryPairLinks(category, 24)
+  const path = `/convert/${category.slug}`
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteJsonLd(),
+      {
+        "@type": "CollectionPage",
+        name: `${category.name} Converter`,
+        description: category.description,
+        url: absoluteUrl(path),
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: category.name, path },
+      ]),
+    ],
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
+      <JsonLd data={jsonLd} />
       <header className="bg-primary text-primary-foreground py-6">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center space-y-4">
@@ -70,13 +103,13 @@ export default async function CategoryPage({
       </header>
 
       <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center text-sm text-muted-foreground">
+        <nav aria-label="Breadcrumb" className="flex items-center text-sm text-muted-foreground">
           <Link href="/" className="hover:text-primary">
             Home
           </Link>
           <ChevronRight className="h-4 w-4 mx-1" />
           <span className="text-foreground">{category.name}</span>
-        </div>
+        </nav>
       </div>
 
       <main className="flex-grow container mx-auto px-4 py-8">
@@ -107,31 +140,21 @@ export default async function CategoryPage({
 
               <h3 className="text-xl font-bold mt-6 mb-3 text-primary">Common {category.name} Conversions</h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {category.units.slice(0, 8).map((fromUnit, i) =>
-                  category.units
-                    .slice(0, 8)
-                    .filter((u) => u.id !== fromUnit.id)
-                    .slice(0, 2)
-                    .map((toUnit) => (
-                      <li key={`${fromUnit.id}-${toUnit.id}`}>
-                        <Link
-                          href={`/convert/${category.slug}/${fromUnit.id}-to-${toUnit.id}`}
-                          className="text-primary hover:underline"
-                        >
-                          {fromUnit.name} to {toUnit.name}
-                        </Link>
-                      </li>
-                    )),
-                )}
+                {pairLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-primary hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Only render this section if we have unit information */}
             {category.units.some((unit) => unit.about) && (
               <div className="mt-8 bg-card rounded-lg shadow-md p-6">
                 <h2 className="text-2xl font-bold mb-4 text-primary">{category.name} Units Explained</h2>
                 <div className="space-y-6">
-                  {category.units.slice(0, 6).map((unit) => (
+                  {category.units.map((unit) => (
                     <div key={unit.id} className="border-b border-border pb-4 last:border-0 last:pb-0">
                       <h3 className="font-medium text-lg">
                         {unit.name} {unit.symbol && <span className="text-muted-foreground">({unit.symbol})</span>}
@@ -141,13 +164,6 @@ export default async function CategoryPage({
                       </p>
                     </div>
                   ))}
-                  {category.units.length > 6 && (
-                    <div className="text-center mt-4">
-                      <p className="text-sm text-muted-foreground">
-                        Showing 6 of {category.units.length} units. View all units in the sidebar.
-                      </p>
-                    </div>
-                  )}
                 </div>
               </div>
             )}
@@ -157,12 +173,27 @@ export default async function CategoryPage({
             <div className="bg-card rounded-lg shadow-md p-6">
               <h2 className="text-xl font-bold mb-4 text-primary">All {category.name} Units</h2>
               <ul className="space-y-2">
-                {category.units.map((unit) => (
-                  <li key={unit.id}>
-                    <span className="text-foreground">{unit.name}</span>
-                    {unit.symbol && <span className="text-muted-foreground ml-2">({unit.symbol})</span>}
-                  </li>
-                ))}
+                {category.units.map((unit, index) => {
+                  const other = category.units[index === 0 ? 1 : 0]
+                  return (
+                    <li key={unit.id}>
+                      {other ? (
+                        <Link
+                          href={`/convert/${category.slug}/${unit.id}-to-${other.id}`}
+                          className="text-primary hover:underline"
+                        >
+                          {unit.name}
+                          {unit.symbol && <span className="text-muted-foreground ml-2">({unit.symbol})</span>}
+                        </Link>
+                      ) : (
+                        <>
+                          <span className="text-foreground">{unit.name}</span>
+                          {unit.symbol && <span className="text-muted-foreground ml-2">({unit.symbol})</span>}
+                        </>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
 
@@ -173,7 +204,6 @@ export default async function CategoryPage({
               <ul className="space-y-2">
                 {getAllCategories()
                   .filter((c) => c.slug !== category.slug)
-                  .slice(0, 5)
                   .map((cat) => (
                     <li key={cat.slug}>
                       <Link href={`/convert/${cat.slug}`} className="text-primary hover:underline">
@@ -189,70 +219,7 @@ export default async function CategoryPage({
         <AdBanner className="mt-8" />
       </main>
 
-      <footer className="bg-primary text-primary-foreground py-8">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4">Units Converter</h3>
-              <p>Fast, free and easy unit conversions for any measurement.</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/" className="hover:underline">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/convert/weight" className="hover:underline">
-                    Weight Conversions
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/convert/length" className="hover:underline">
-                    Length Conversions
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/convert/temperature" className="hover:underline">
-                    Temperature Conversions
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4">About</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/about" className="hover:underline">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy" className="hover:underline">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/terms" className="hover:underline">
-                    Terms of Service
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:underline">
-                    Contact
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-primary-foreground/20 text-center">
-            <p>&copy; {new Date().getFullYear()} Units Converter. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
-
