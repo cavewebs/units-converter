@@ -5,6 +5,20 @@ export default function PopularConversions() {
   // Get popular conversions from all categories
   const popularConversions = [
     {
+      category: "length",
+      from: "centimeter",
+      to: "inch",
+      label: "CM to Inches",
+      icon: "📏",
+    },
+    {
+      category: "length",
+      from: "inch",
+      to: "centimeter",
+      label: "Inches to CM",
+      icon: "📏",
+    },
+    {
       category: "weight",
       from: "kilogram",
       to: "pound",
@@ -16,7 +30,7 @@ export default function PopularConversions() {
       from: "meter",
       to: "foot",
       label: "Meters to Feet",
-      icon: "📏",
+      icon: "📐",
     },
     {
       category: "temperature",

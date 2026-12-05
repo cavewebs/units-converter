@@ -1,27 +1,59 @@
 import Link from "next/link"
+import type { Metadata } from "next"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
 import PopularConversions from "@/components/popular-conversions"
 import CategoryList from "@/components/category-list"
 import AdBanner from "@/components/ad-banner"
+import JsonLd from "@/components/json-ld"
 import { getAllCategories } from "@/lib/category"
+import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
+import { webApplicationJsonLd, websiteJsonLd } from "@/lib/structured-data"
+
+export const metadata: Metadata = {
+  title: { absolute: `${SITE_NAME} | Fast, Free Unit Conversions` },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: `${SITE_NAME} | Fast, Free Unit Conversions`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    type: "website",
+    siteName: SITE_NAME,
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Fast, Free Unit Conversions`,
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
+  },
+}
 
 export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [websiteJsonLd(), webApplicationJsonLd()],
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
+      <JsonLd data={jsonLd} />
       <header className="bg-primary text-primary-foreground py-6">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold">Units Converter</h1>
-            <p className="text-lg md:text-xl max-w-2xl">Fast, free and easy unit conversions for any measurement</p>
-            <div className="relative w-full max-w-md mt-4">
+            <h1 className="text-3xl md:text-5xl font-bold">{SITE_NAME}</h1>
+            <p className="text-lg md:text-xl max-w-2xl">Fast, free unit conversions for any measurement</p>
+            <form action="/search" method="get" className="relative w-full max-w-md mt-4">
               <Input
-                type="text"
+                type="search"
+                name="q"
                 placeholder="Search for a conversion..."
                 className="pl-10 pr-4 py-2 w-full bg-primary-foreground text-primary"
+                aria-label="Search for a conversion"
               />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-primary h-5 w-5" />
-            </div>
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-primary h-5 w-5 pointer-events-none" />
+            </form>
           </div>
         </div>
       </header>
@@ -46,8 +78,8 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">Units Converter</h3>
-              <p>Fast, free and easy unit conversions for any measurement.</p>
+              <h3 className="text-xl font-bold mb-4">{SITE_NAME}</h3>
+              <p>Fast, free unit conversions for any measurement.</p>
             </div>
             <div>
               <h3 className="text-xl font-bold mb-4">Categories</h3>
@@ -90,11 +122,10 @@ export default function HomePage() {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-primary-foreground/20 text-center">
-            <p>&copy; {new Date().getFullYear()} Units Converter. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
           </div>
         </div>
       </footer>
     </div>
   )
 }
-

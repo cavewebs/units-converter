@@ -6,16 +6,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { ArrowRightLeft } from "lucide-react"
-import { convert } from "@/lib/conversion-data"
+import { convert, type Category } from "@/lib/conversion-data"
 import { formatNumber, numberToWords } from "@/lib/number-utils"
 import { Card, CardContent } from "@/components/ui/card"
+
+function computeResult(category: Category, fromId: string, toId: string, inputValue: string) {
+  const numValue = Number.parseFloat(inputValue)
+  if (Number.isNaN(numValue)) {
+    return { result: "", writtenResult: "" }
+  }
+  const fromUnitObj = category.units.find((u) => u.id === fromId)
+  const toUnitObj = category.units.find((u) => u.id === toId)
+  if (!fromUnitObj || !toUnitObj) {
+    return { result: "", writtenResult: "" }
+  }
+  const convertedValue = convert(numValue, fromUnitObj, toUnitObj)
+  return {
+    result: formatNumber(convertedValue),
+    writtenResult: numberToWords(convertedValue),
+  }
+}
+
+function getUnitName(category: Category, unitId: string) {
+  const unit = category.units.find((u) => u.id === unitId)
+  return unit ? unit.symbol || unit.name : unitId
+}
 
 export default function ConversionForm({
   category,
   initialFromUnit,
   initialToUnit,
 }: {
-  category: any
+  category: Category
   initialFromUnit?: string
   initialToUnit?: string
 }) {
@@ -23,12 +45,12 @@ export default function ConversionForm({
   const pathname = usePathname()
 
   const [fromUnit, setFromUnit] = useState(initialFromUnit || category.units[0].id)
-  const [toUnit, setToUnit] = useState(initialToUnit || category.units[1].id)
+  const [toUnit, setToUnit] = useState(initialToUnit || category.units[1]?.id || category.units[0].id)
   const [inputValue, setInputValue] = useState("1")
-  const [result, setResult] = useState("")
-  const [writtenResult, setWrittenResult] = useState("")
+  const initial = computeResult(category, initialFromUnit || category.units[0].id, initialToUnit || category.units[1]?.id || category.units[0].id, "1")
+  const [result, setResult] = useState(initial.result)
+  const [writtenResult, setWrittenResult] = useState(initial.writtenResult)
 
-  // Update URL when units change
   useEffect(() => {
     if (pathname?.includes(`/${category.slug}/`)) {
       const newPath = `/convert/${category.slug}/${fromUnit}-to-${toUnit}`
@@ -38,26 +60,12 @@ export default function ConversionForm({
     }
   }, [fromUnit, toUnit, category.slug, pathname, router])
 
-  // Calculate conversion when input or units change
   useEffect(() => {
-    const numValue = Number.parseFloat(inputValue)
-    if (!isNaN(numValue)) {
-      const fromUnitObj = category.units.find((u: any) => u.id === fromUnit)
-      const toUnitObj = category.units.find((u: any) => u.id === toUnit)
-
-      if (fromUnitObj && toUnitObj) {
-        const convertedValue = convert(numValue, fromUnitObj, toUnitObj)
-
-        setResult(formatNumber(convertedValue))
-        setWrittenResult(numberToWords(convertedValue))
-      }
-    } else {
-      setResult("")
-      setWrittenResult("")
-    }
+    const next = computeResult(category, fromUnit, toUnit, inputValue)
+    setResult(next.result)
+    setWrittenResult(next.writtenResult)
   }, [inputValue, fromUnit, toUnit, category])
 
-  // Swap the from and to units
   const handleSwap = () => {
     setFromUnit(toUnit)
     setToUnit(fromUnit)
@@ -83,7 +91,7 @@ export default function ConversionForm({
                 <SelectValue placeholder="Select unit" />
               </SelectTrigger>
               <SelectContent>
-                {category.units.map((unit: any) => (
+                {category.units.map((unit) => (
                   <SelectItem key={unit.id} value={unit.id}>
                     {unit.name} {unit.symbol ? `(${unit.symbol})` : ""}
                   </SelectItem>
@@ -109,7 +117,7 @@ export default function ConversionForm({
                 <SelectValue placeholder="Select unit" />
               </SelectTrigger>
               <SelectContent>
-                {category.units.map((unit: any) => (
+                {category.units.map((unit) => (
                   <SelectItem key={unit.id} value={unit.id}>
                     {unit.name} {unit.symbol ? `(${unit.symbol})` : ""}
                   </SelectItem>
@@ -142,12 +150,3 @@ export default function ConversionForm({
     </div>
   )
 }
-
-// Helper function to get unit name
-function getUnitName(category: any, unitId: string) {
-  const unit = category.units.find((u: any) => u.id === unitId)
-  return unit ? unit.symbol || unit.name : unitId
-}
-
-
-

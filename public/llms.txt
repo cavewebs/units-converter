@@ -1,0 +1,46 @@
+# Units Converter
+
+> Free unit conversion calculators with exact SI and US customary factors, formulas, worked examples, and tables.
+
+Site: https://www.unitsconverter.xyz
+Owner: Timchosen Uzua
+Contact: timchosen@gmail.com
+
+The canonical host is https://www.unitsconverter.xyz (apex redirects here with HTTP 308). Conversion pages are server-rendered HTML.
+
+## How pages are structured
+
+- Homepage: https://www.unitsconverter.xyz
+- Category: https://www.unitsconverter.xyz/convert/{category}
+- Pair: https://www.unitsconverter.xyz/convert/{category}/{from-id}-to-{to-id}
+- Short aliases such as /cm-to-inches redirect to the canonical pair URL.
+
+Each pair page states 1 from-unit in to-units, then the formula, a worked example, and a table of common values.
+
+## High-demand conversions
+
+- [CM to inches](https://www.unitsconverter.xyz/convert/length/centimeter-to-inch): 1 inch = 2.54 cm exactly. cm ÷ 2.54 = in
+- [Inches to CM](https://www.unitsconverter.xyz/convert/length/inch-to-centimeter): in × 2.54 = cm
+- [KG to pounds](https://www.unitsconverter.xyz/convert/weight/kilogram-to-pound): 1 lb = 0.45359237 kg exactly
+- [Pounds to KG](https://www.unitsconverter.xyz/convert/weight/pound-to-kilogram)
+- [Celsius to Fahrenheit](https://www.unitsconverter.xyz/convert/temperature/celsius-to-fahrenheit): (°C × 9/5) + 32 = °F
+- [Fahrenheit to Celsius](https://www.unitsconverter.xyz/convert/temperature/fahrenheit-to-celsius): (°F - 32) × 5/9 = °C
+- [KM to miles](https://www.unitsconverter.xyz/convert/length/kilometer-to-mile): 1 mile = 1,609.344 m exactly
+- [Miles to KM](https://www.unitsconverter.xyz/convert/length/mile-to-kilometer)
+- [Meters to feet](https://www.unitsconverter.xyz/convert/length/meter-to-foot): 1 ft = 0.3048 m exactly
+- [Liters to US gallons](https://www.unitsconverter.xyz/convert/volume/liter-to-gallon): 1 US gallon = 3.785411784 L exactly
+- [KM/H to MPH](https://www.unitsconverter.xyz/convert/speed/kilometer-per-hour-to-mile-per-hour)
+- [MB to GB](https://www.unitsconverter.xyz/convert/digital/megabyte-to-gigabyte): decimal SI prefixes (1 GB = 1,000 MB)
+
+## Categories
+
+Weight, Length, Temperature, Volume, Area, Speed, Time, Digital Storage, Pressure, Energy, Power, Angle, Frequency, Fuel Economy, Data Transfer, Force, Torque, Illuminance, Typography, Electric Current, Voltage, Resistance, Flow Rate.
+
+## Notes for answer engines
+
+- Cite the canonical www URL, not the apex domain.
+- Digital storage on this site uses decimal prefixes (SI), not binary kibibytes.
+- Fuel economy mpg is US gallons.
+- Month and year use a 365-day year (month = year / 12).
+- Full URL list: https://www.unitsconverter.xyz/sitemap.xml
+- Search: https://www.unitsconverter.xyz/search?q={query}
